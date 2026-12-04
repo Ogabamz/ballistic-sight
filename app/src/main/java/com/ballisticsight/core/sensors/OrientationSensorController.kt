@@ -81,7 +81,7 @@ class OrientationSensorController(
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {
         if (sensor?.type == Sensor.TYPE_MAGNETIC_FIELD || sensor?.type == Sensor.TYPE_ROTATION_VECTOR) {
             magLowAcc = (accuracy == SensorManager.SENSOR_STATUS_UNRELIABLE ||
-                accuracy == SensorManager.SENSOR_STATUS_LOW)
+                accuracy == SensorManager.SENSOR_STATUS_ACCURACY_LOW)
         }
     }
 

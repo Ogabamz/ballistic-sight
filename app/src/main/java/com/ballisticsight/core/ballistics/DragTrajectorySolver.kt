@@ -179,8 +179,8 @@ class DragTrajectorySolver(
             return SolveResult.OutOfRange(maxReachableRangeM = maxR, bestAngleDeg = angles[maxRangeIdx])
         }
 
-        var lo = lowAngle
-        var hi = highAngle
+        var lo: Double = lowAngle!!
+        var hi: Double = highAngle!!
         var errLo = lowErr
 
         for (iter in 0 until 32) {

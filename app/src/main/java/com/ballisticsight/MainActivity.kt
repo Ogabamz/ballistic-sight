@@ -273,7 +273,7 @@ fun MapPlannerScreen(
                         val bearingRad = atan2(dxPx.toDouble(), dyPx.toDouble())
                         val bearingDeg = ((Math.toDegrees(bearingRad) % 360.0) + 360.0) % 360.0
 
-                        val dest = GeoMath.destinationPoint(state.launcherPoint, distM, bearingDeg)
+                        val dest = GeoMath.destinationPoint(state.launcherPoint, distM.toDouble(), bearingDeg)
                         onTapTarget(dest.latDeg, dest.lonDeg)
                     }
                 }
@@ -685,10 +685,8 @@ fun SetupAndCalibrationScreen(
 
         Text("OFFLINE DATA STORAGE", color = Color(0xFF38BDF8), fontWeight = FontWeight.Bold)
         Text(
-            "SRTM .hgt Elevation Tiles Detected: ${state.srtmTileCount}
-" +
-                "MBTiles Map Package: ${if (state.offlineMapPath != null) "Loaded" else "Not found (Using Tactical Grid)"}
-" +
+            "SRTM .hgt Elevation Tiles Detected: ${state.srtmTileCount}\n" +
+                "MBTiles Map Package: ${if (state.offlineMapPath != null) "Loaded" else "Not found (Using Tactical Grid)"}\n" +
                 "Folder: /Android/data/com.ballisticsight/files/",
             color = Color(0xFF94A3B8),
             fontSize = 12.sp
