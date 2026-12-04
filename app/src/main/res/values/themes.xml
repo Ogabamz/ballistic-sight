@@ -1,0 +1,3 @@
+<resources>
+    <style name="Theme.BallisticSight" parent="android:Theme.Material.NoActionBar" />
+</resources>
