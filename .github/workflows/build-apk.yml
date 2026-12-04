@@ -7,6 +7,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -32,3 +35,15 @@ jobs:
         with:
           name: BallisticSight-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publish APK to download link
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk BallisticSight.apk
+          gh release delete latest --cleanup-tag -y || true
+          gh release create latest BallisticSight.apk \
+            --title "BallisticSight latest build" \
+            --notes "Built from commit ${GITHUB_SHA}. Download BallisticSight.apk below." \
+            --target "${GITHUB_SHA}" --latest
