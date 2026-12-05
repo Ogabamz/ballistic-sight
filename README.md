@@ -8,11 +8,18 @@ Offline Map & Digital Inclinometer Trajectory App for Android.
 - **Aerodynamic Drag Ballistics Solver:** 4th-Order Runge-Kutta (RK4) projectile simulation with quadratic air drag and bisection root-finding for both high-arc and low-arc trajectories.
 - **Sensor Fusion Sighting HUD:** Real-time pitch (elevation), roll (cant), and tilt-compensated azimuth readout using Android `TYPE_ROTATION_VECTOR` and magnetometer health monitoring, with Tare/Zero calibration and visual/haptic lock indicators.
 
-## Building & Installing via GitHub Actions (Zero Local Setup)
-1. Push this repository to `https://github.com/Ogabamz/ballistic-sight.git` (`main` branch).
-2. Open the **Actions** tab in your GitHub repository.
-3. Select the latest **Build Android APK** workflow run and download the **`BallisticSight-debug-apk`** artifact.
-4. Transfer `app-debug.apk` to your Android phone and install it.
+## Download the app
+Download the latest APK here:
+https://github.com/Ogabamz/ballistic-sight/releases/latest/download/BallisticSight.apk
+
+Each push to `main` builds a new APK and puts it behind the same link.
+
+## How to use
+1. **Weapon:** add your weapon one time (name, launch speed, round weight, round width). Choose it from the list.
+2. **Target:** tap the target on the map (street or satellite view; offline map if present).
+3. **Aim:** move the phone until the screen says **ON TARGET**.
+
+The lights at the top show GPS, compass and height data. Tap a light to see how to fix it.
 
 ## Offline Data Setup on Device
 Place optional offline assets into the app's external files directory (`/sdcard/Android/data/com.ballisticsight/files/`):
