@@ -20,7 +20,20 @@ android {
         }
     }
 
+    signingConfigs {
+        // Fixed key so every GitHub build can update the installed app.
+        getByName("debug") {
+            storeFile = file("ballisticsight-debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("debug")
+        }
         release {
             isMinifyEnabled = false
             proguardFiles(
